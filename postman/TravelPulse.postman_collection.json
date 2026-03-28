@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "TravelPulse API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8000/health"
+      }
+    },
+    {
+      "name": "Register User",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/users/register",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"test@travelpulse.com\", \"password\": \"SecurePass123\", \"full_name\": \"Test User\"}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var json = pm.response.json();",
+              "pm.collectionVariables.set('token', json.access_token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/users/login",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"test@travelpulse.com\", \"password\": \"SecurePass123\"}"
+        }
+      }
+    },
+    {
+      "name": "Search Flights",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/search/flights",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"origin\": \"JFK\", \"destination\": \"LAX\", \"departure_date\": \"2026-07-01\", \"passengers\": 1, \"cabin_class\": \"economy\", \"max_stops\": 1}"
+        }
+      }
+    },
+    {
+      "name": "Search Flights (cached)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/search/flights",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"origin\": \"JFK\", \"destination\": \"LAX\", \"departure_date\": \"2026-07-01\", \"passengers\": 1, \"cabin_class\": \"economy\", \"max_stops\": 1}"
+        }
+      }
+    },
+    {
+      "name": "Create Itinerary",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/itineraries/",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"NYC to LA\", \"legs\": [{\"sequence\": 1, \"origin\": \"JFK\", \"destination\": \"LAX\", \"departure_dt\": \"2026-07-01T08:00:00\", \"arrival_dt\": \"2026-07-01T11:30:00\", \"carrier\": \"AA\", \"flight_number\": \"AA100\", \"cabin_class\": \"economy\", \"price\": 299.99}]}"
+        }
+      }
+    },
+    {
+      "name": "List Itineraries",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/itineraries/",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+      }
+    },
+    {
+      "name": "Delete Itinerary",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/itineraries/1",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+      }
+    }
+  ]
+}

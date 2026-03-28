@@ -1,0 +1,127 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+  line-height: 1.5;
+}
+
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* Navbar */
+.navbar {
+  background: #1e3a5f;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo { color: #fff; font-size: 1.5rem; font-weight: 700; text-decoration: none; }
+.nav-links a { color: #cbd5e1; text-decoration: none; margin-left: 1.5rem; font-size: 0.9rem; }
+.nav-links a:hover { color: #fff; }
+
+/* Main */
+.main-content { padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+
+/* Hero */
+.hero { text-align: center; padding: 4rem 1rem; }
+.hero h1 { font-size: 2.5rem; font-weight: 700; color: #1e3a5f; margin-bottom: 1rem; }
+.hero p { font-size: 1.1rem; color: #64748b; margin-bottom: 2rem; }
+.cta-btn { background: #2563eb; color: #fff; border: none; padding: 0.75rem 2rem; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+.cta-btn:hover { background: #1d4ed8; }
+
+/* Features */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+.feature { background: #fff; border-radius: 12px; padding: 1.5rem; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.feature h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; color: #1e3a5f; }
+.feature p { font-size: 0.875rem; color: #64748b; }
+
+/* Search bar */
+.search-bar { background: #fff; border-radius: 12px; padding: 1.5rem; box-shadow: 0 1px 4px rgba(0,0,0,0.1); margin-bottom: 1rem; }
+.search-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; }
+.input-group { display: flex; flex-direction: column; gap: 0.25rem; }
+.input-group label { font-size: 0.75rem; font-weight: 600; color: #64748b; text-transform: uppercase; }
+.input-group input, .input-group select {
+  border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.5rem 0.75rem;
+  font-size: 0.9rem; outline: none; min-width: 100px;
+}
+.input-group input:focus, .input-group select:focus { border-color: #2563eb; }
+.search-btn {
+  background: #2563eb; color: #fff; border: none; padding: 0.6rem 1.5rem;
+  border-radius: 8px; font-size: 0.9rem; cursor: pointer; white-space: nowrap;
+}
+.search-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.search-meta { font-size: 0.8rem; color: #64748b; margin: 0.5rem 0; }
+.error { color: #dc2626; font-size: 0.875rem; margin: 0.5rem 0; }
+
+/* Price display */
+.price-display {
+  display: flex; gap: 1rem; margin-bottom: 1rem;
+  background: #fff; border-radius: 12px; padding: 1rem 1.5rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.price-stat { display: flex; flex-direction: column; }
+.stat-label { font-size: 0.7rem; color: #94a3b8; text-transform: uppercase; }
+.stat-value { font-size: 1.1rem; font-weight: 600; }
+.stat-value.best { color: #16a34a; }
+
+/* Flight card */
+.flight-card {
+  background: #fff; border-radius: 12px; padding: 1rem 1.5rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 0.75rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.flight-route { display: flex; align-items: center; gap: 1.5rem; flex: 1; }
+.flight-time { display: flex; flex-direction: column; align-items: center; }
+.time { font-size: 1.25rem; font-weight: 600; }
+.iata { font-size: 0.75rem; color: #64748b; }
+.flight-middle { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.carrier { font-size: 0.75rem; color: #64748b; margin-bottom: 0.25rem; }
+.flight-line { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.line { height: 2px; background: #cbd5e1; width: 100%; margin: 0.2rem 0; }
+.stops { font-size: 0.7rem; color: #94a3b8; }
+.duration { font-size: 0.75rem; color: #64748b; }
+.flight-price { display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; }
+.price { font-size: 1.4rem; font-weight: 700; color: #1e3a5f; }
+.cabin { font-size: 0.7rem; color: #94a3b8; text-transform: capitalize; }
+.select-btn {
+  background: #2563eb; color: #fff; border: none; padding: 0.4rem 1rem;
+  border-radius: 6px; cursor: pointer; font-size: 0.8rem;
+}
+
+/* Itinerary builder */
+.itinerary-builder {
+  background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px;
+  padding: 1rem 1.5rem; margin-bottom: 1rem;
+}
+.itinerary-builder.empty { color: #94a3b8; text-align: center; padding: 1rem; }
+.itinerary-builder h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem; }
+.itinerary-leg {
+  display: flex; gap: 1rem; align-items: center; font-size: 0.85rem;
+  padding: 0.4rem 0; border-bottom: 1px solid #dbeafe;
+}
+.leg-num { color: #2563eb; font-weight: 600; min-width: 48px; }
+.itinerary-total { display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem; }
+.save-btn {
+  background: #16a34a; color: #fff; border: none; padding: 0.5rem 1.25rem;
+  border-radius: 8px; cursor: pointer; font-size: 0.875rem;
+}
+.remove-btn { background: none; border: none; color: #dc2626; cursor: pointer; font-size: 1rem; }
+
+/* Itinerary page */
+.itinerary-card {
+  background: #fff; border-radius: 12px; padding: 1.25rem 1.5rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 1rem;
+}
+.itinerary-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+.itinerary-header h3 { font-weight: 600; }
+.status { font-size: 0.7rem; text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: 4px; margin-right: 0.5rem; }
+.status-draft { background: #fef3c7; color: #92400e; }
+.status-confirmed { background: #dcfce7; color: #166534; }
+.leg-row { display: flex; gap: 1rem; font-size: 0.85rem; color: #64748b; padding: 0.25rem 0; }
+.delete-btn { background: none; border: none; color: #dc2626; cursor: pointer; font-size: 0.8rem; }
+
+.loading, .empty { text-align: center; color: #94a3b8; padding: 2rem; }
+.search-page h2, .itinerary-page h2 { margin-bottom: 1rem; font-size: 1.5rem; }
